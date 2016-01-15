@@ -14,18 +14,18 @@ Length | 4 | 4 | 32-bit Integer | The total packet length
 
 Packet | ID | Direction | Purpose
 ----|:---:|----|----
-[Ping](#Ping) | 1 | FUB to Client | Used to check if the client is online
-[Pong](#Ping) | 2 | Client to FUB | Sent in response to a Ping
-[Get](#Get) | 3 | Client to FUB | Request a value at a Firebase node
-[IntegerValue](#IntegerValue) | 4 | FUB to Client | The Integer value of a Firebase node
-[FloatValue](#FloatValue) | 5 | FUB to Client | The Floating-point value of a Firebase node
-[NullValue](#NullValue) | 6 | FUB to Client | The non-existent value of a Firebase node
-[Subscribe](#Subscribe) | 7 | Client to FUB | Subscribe to value change events on a Firebase node
-[Unsubscribe](#Unsubscribe) | 8 | Client to FUB | Cancel a previous subscription
-[SetInteger](#SetInteger) | 9 | Client to FUB | Write an integer value to a Firebase node
-[SetFloat](#SetFloat) | 10 | Client to FUB | Write a floating-point value to a Firebase node
-[SetString](#SetString) | 11 | Client to FUB | Write a string value to a Firebase node
-[Error](#Error) | 12 | FUB to Cient | Notify the client that an error occurred
+[Ping](#ping) | 1 | FUB to Client | Used to check if the client is online
+[Pong](#ping) | 2 | Client to FUB | Sent in response to a Ping
+[Get](#get) | 3 | Client to FUB | Request a value at a Firebase node
+[IntegerValue](#integerValue) | 4 | FUB to Client | The Integer value of a Firebase node
+[FloatValue](#floatValue) | 5 | FUB to Client | The Floating-point value of a Firebase node
+[NullValue](#nullValue) | 6 | FUB to Client | The non-existent value of a Firebase node
+[Subscribe](#subscribe) | 7 | Client to FUB | Subscribe to value change events on a Firebase node
+[Unsubscribe](#unsubscribe) | 8 | Client to FUB | Cancel a previous subscription
+[SetInteger](#setInteger) | 9 | Client to FUB | Write an integer value to a Firebase node
+[SetFloat](#setFloat) | 10 | Client to FUB | Write a floating-point value to a Firebase node
+[SetString](#setString) | 11 | Client to FUB | Write a string value to a Firebase node
+[Error](#error) | 12 | FUB to Cient | Notify the client that an error occurred
 
 
 ### Presence Management
