@@ -19,13 +19,14 @@ Packet | ID | Direction | Purpose
 [Get](#get) | 3 | Client to FUB | Request a value at a Firebase node
 [IntegerValue](#integervalue) | 4 | FUB to Client | The Integer value of a Firebase node
 [FloatValue](#floatvalue) | 5 | FUB to Client | The Floating-point value of a Firebase node
-[NullValue](#nullvalue) | 6 | FUB to Client | The non-existent value of a Firebase node
-[Subscribe](#subscribe) | 7 | Client to FUB | Subscribe to value change events on a Firebase node
-[Unsubscribe](#unsubscribe) | 8 | Client to FUB | Cancel a previous subscription
-[SetInteger](#setinteger) | 9 | Client to FUB | Write an integer value to a Firebase node
-[SetFloat](#setfloat) | 10 | Client to FUB | Write a floating-point value to a Firebase node
-[SetString](#setstring) | 11 | Client to FUB | Write a string value to a Firebase node
-[Error](#error) | 12 | FUB to Cient | Notify the client that an error occurred
+[StringValue](#stringvalue) | 6 | FUB to Client | The string value of a Firebase node
+[NullValue](#nullvalue) | 7 | FUB to Client | The non-existent value of a Firebase node
+[Subscribe](#subscribe) | 8 | Client to FUB | Subscribe to value change events on a Firebase node
+[Unsubscribe](#unsubscribe) | 9 | Client to FUB | Cancel a previous subscription
+[SetInteger](#setinteger) | 10 | Client to FUB | Write an integer value to a Firebase node
+[SetFloat](#setfloat) | 11 | Client to FUB | Write a floating-point value to a Firebase node
+[SetString](#setstring) | 12 | Client to FUB | Write a string value to a Firebase node
+[Error](#error) | 13 | FUB to Cient | Notify the client that an error occurred
 
 
 ### Presence Management
@@ -81,7 +82,7 @@ Value | 12 | 4 | 32-bit Integer | | The latest integer value
 
 
 #### FloatValue
-An integer value sent from the FUB to the client
+A floating-point value sent from the FUB to the client
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -90,6 +91,18 @@ Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
 Value | 12 | 4 | 32-bit Float | | The latest float value
+
+#### StringValue
+A string value sent from the FUB to the client
+
+Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
+----|:----:|:----:|----|:----:|---
+Type | 0 | 2 | 16-bit Integer | 5 |
+Version | 2 | 2 | 16-bit Integer | 1 |
+Length | 4 | 4 | 32-bit Integer |  |
+Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
+ValueLength | 12 | 4 | 32-bit Float | | The length of the string value
+Value | 16 | ? | String | | The string value
 
 
 #### NullValue
