@@ -14,10 +14,12 @@ Length | 4 | 4 | 32-bit Integer | The total packet length
 
 ### Presence Management
 
-#### Ping [1]
+#### Ping
 Sent from the FUB to the client to determine if the client is online or offline. The packet
 contains a sequence number which must be incremented and sent back in a Pong packet. If the client doesn't respond
 within a timeout period, the FUB will flag client as offline.
+
+Packet Type ID: 1
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|----
@@ -26,8 +28,10 @@ Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer | 4 |
 Sequence Number | 8 | 4 | 32-bit Integer |
 
-#### Pong [2]
+#### Pong
 Sent from the client to the FUB in response to a Ping, with the sequence number incremented by one.
+
+Packet Type ID: 2
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -38,9 +42,11 @@ Sequence Number | 8 | 4 | 32-bit Integer |
 
 ### Data Retrieval
 
-#### Get [3]
+#### Get
 Retrieve a value from a path. The client supplies a request ID that is included in the response, so that he can link
 the get request to the data response.
+
+Packet Type ID: 3
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -51,8 +57,10 @@ Request ID | 8 | 4 | 32-bit Integer | | A client-supplied request ID that will b
 PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
 Path | 12 | ? | String | | Path to the value node in Firebase
 
-#### IntegerValue [6]
-An integer value sent from the FUB to the client
+#### IntegerValue
+An integer value sent from the FUB to the client.
+
+Packet Type ID: 6
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -62,8 +70,10 @@ Length | 4 | 4 | 32-bit Integer |  |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
 Value | 12 | 4 | 32-bit Integer | | The latest integer value
 
-#### FloatValue [9]
+#### FloatValue
 An integer value sent from the FUB to the client
+
+Packet Type ID: 9
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -73,8 +83,10 @@ Length | 4 | 4 | 32-bit Integer |  |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
 Value | 12 | 4 | 32-bit Float | | The latest float value
 
-#### Subscribe [7]
-Subscribe to value changes on a node represented by a path. The client supplies a request ID that is included in the response, so that he can tie up the subscription to new event data.
+#### Subscribe
+Subscribe to value changes on a node represented by a path. The client supplies a request ID that is included in the response, so that it can tie up the subscription to new event data.
+
+Packet Type ID: 7
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -85,8 +97,10 @@ Request ID | 8 | 4 | 32-bit Integer | | A client-supplied request ID that will b
 PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
 Path | 12 | ? | String | | Path to the value node in Firebase
 
-#### Unsubscribe [8]
+#### Unsubscribe
 Cancel a subscription to value change events.
+
+Packet Type ID: 8
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -97,8 +111,10 @@ Request ID | 8 | 4 | 32-bit Integer | | The Request ID of the subscription to ca
 
 ### Data Updates
 
-#### SetInteger [4]
+#### SetInteger
 Set the integer value of the node represented by the Path.
+
+Packet Type ID: 4
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -109,8 +125,10 @@ PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
 Path | 12 | ? | String | | Path to the value node in Firebase
 Value | ? | 4 | 32-bit Integer | | The new value to set
 
-#### SetFloat [5]
+#### SetFloat
 Set the float value of the node represented by the Path.
+
+Packet Type ID: 5
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
@@ -123,8 +141,10 @@ Value | ? | 4 | 32-bit Float | | The new value to set
 
 ### Service Responses
 
-#### Error [9]
+#### Error
 Sent from the FUB to the client, this packet describes an error event.
+
+Packet Type ID: 5
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
