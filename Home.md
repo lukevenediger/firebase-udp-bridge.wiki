@@ -97,7 +97,7 @@ A string value sent from the FUB to the client
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 5 |
+Type | 0 | 2 | 16-bit Integer | 6 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
@@ -110,7 +110,7 @@ Indicates that a Firebase node is missing.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 6 |
+Type | 0 | 2 | 16-bit Integer | 7 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer | 8 |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
@@ -121,7 +121,7 @@ Subscribe to value changes on a node represented by a path. The client supplies 
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 7 |
+Type | 0 | 2 | 16-bit Integer | 8 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 Request ID | 8 | 4 | 32-bit Integer | | A client-supplied request ID that will be included in the response from the FUB
@@ -134,7 +134,7 @@ Cancel a subscription to value change events.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 8 |
+Type | 0 | 2 | 16-bit Integer | 9 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer | 4 |
 Request ID | 8 | 4 | 32-bit Integer | | The Request ID of the subscription to cancel
@@ -146,7 +146,7 @@ Set the integer value of the node represented by the Path.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 9 |
+Type | 0 | 2 | 16-bit Integer | 10 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
@@ -159,7 +159,7 @@ Set the float value of the node represented by the Path.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 10 |
+Type | 0 | 2 | 16-bit Integer | 11 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
@@ -172,7 +172,7 @@ Set the string value of the node represented by the Path.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 11 |
+Type | 0 | 2 | 16-bit Integer | 12 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
@@ -188,7 +188,7 @@ Sent from the FUB to the client, this packet describes an error event.
 
 Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 ----|:----:|:----:|----|:----:|---
-Type | 0 | 2 | 16-bit Integer | 12 |
+Type | 0 | 2 | 16-bit Integer | 13 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
 ErrorCode | 8 | 4 | 32-bit Integer | | A predefined error code
