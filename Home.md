@@ -121,3 +121,16 @@ PathLength | 8 | 4 | 32-bit Integer | | The length of the path string
 Path | 12 | ? | String | | Path to the value node in Firebase
 Value | ? | 4 | 32-bit Float | | The new value to set
 
+### Service Responses
+
+#### Error [9]
+Sent from the FUB to the client, this packet describes an error event.
+
+Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
+----|:----:|:----:|----|:----:|---
+Type | 0 | 2 | 16-bit Integer | 5 |
+Version | 2 | 2 | 16-bit Integer | 1 |
+Length | 4 | 4 | 32-bit Integer |  |
+ErrorCode | 8 | 4 | 32-bit Integer | | A predefined error code
+DescriptionLength | 12 | 4 | 32-bit Integer | | Length of the description text
+Description | 16 | ? | String | | The error description
