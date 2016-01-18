@@ -1,3 +1,8 @@
+# Table of Contents
+
+* [UDP Packet Protocol](#udp-packet-protocol) - Lists the packets sent to and from the FUB
+* [Authentication](#authentication) - Describes how clients can authenticate with the FUB
+
 # UDP Packet Protocol
 
 Every packet starts with an 8 byte header which is a type, a version and the length of the payload
@@ -195,4 +200,35 @@ ErrorCode | 8 | 4 | 32-bit Integer | | A predefined error code
 DescriptionLength | 12 | 4 | 32-bit Integer | | Length of the description text
 Description | 16 | ? | String | | The error description
 
+#### Authenticate
+Sent from the client to the FUB, the device presents itself to the service
+with a string-based unique ID.
 
+Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
+----|:----:|:----:|----|:----:|---
+Type | 0 | 2 | 16-bit Integer | 14 |
+Version | 2 | 2 | 16-bit Integer | 1 |
+Length | 4 | 4 | 32-bit Integer |  |
+DeviceIDLength | 8 | 4 | 32-bit Integer | |
+DeviceID | 12 | ? | String | | The device's unique ID (usually the MAC address)
+
+#### SessionStart
+Sent from the FUB to the client, in response to an Authenticate message, to give
+the client his unique session UUID.
+
+Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
+----|:----:|:----:|----|:----:|---
+Type | 0 | 2 | 16-bit Integer | 14 |
+Version | 2 | 2 | 16-bit Integer | 1 |
+Length | 4 | 4 | 32-bit Integer | 16 |
+SessionID | 8 | 16 | 128-bit UUID | | The session ID for this device.
+
+# Authentication
+The FUB's authentication model requires that all connected devices present a unique ID before they are
+allowed to access the system. This can be accompanied by an additional secret that is verified by the
+FUB - it all depends on what the FUB is configured to accept. Once the device has been authenticated it
+will be given a UUID representing the session.
+
+## Anonymous Authentication
+For now, only anonymous authentication is supported, mostly because I'm not certain about what kind of
+security models would work.
