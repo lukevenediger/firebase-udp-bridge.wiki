@@ -120,6 +120,16 @@ Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer | 8 |
 Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
 
+#### BooleanValue
+A boolean value sent from the FUB to the client
+
+Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
+----|:----:|:----:|----|:----:|---
+Type | 0 | 2 | 16-bit Integer | 17 |
+Version | 2 | 2 | 16-bit Integer | 1 |
+Length | 4 | 4 | 32-bit Integer |  |
+Request ID | 8 | 4 | 32-bit Integer | | The request ID that this response is linked to
+Value | 12 | 1 | 1-bit boolean value | | The latest boolean value
 
 #### Subscribe
 Subscribe to value changes on a node represented by a path. The client supplies a request ID that is included in the response, so that it can tie up the subscription to new event data.
