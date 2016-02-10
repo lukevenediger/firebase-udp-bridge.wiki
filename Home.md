@@ -12,9 +12,9 @@ Every packet starts with an 8 byte header which is a type, a version and the len
 Field Name | Index Position | No. Bytes | Data Type | Description
 ----|:----:|:----:|----|----
 Packet Start | 0 | 1 | 8-bit Integer | Packet Start Character - 206
-Type | 0 | 2 | 16-bit Integer | Indicates the message type, which helps decide how to process it
-Version | 2 | 2 | 16-bit Integer | The message version
-Length | 4 | 4 | 32-bit Integer | The total packet length
+Type | 0 | 1 | 16-bit Integer | Indicates the message type, which helps decide how to process it
+Version | 2 | 3 | 16-bit Integer | The message version
+Length | 2 | 5 | 16-bit Integer | The total packet length
 
 ## Packets
 
