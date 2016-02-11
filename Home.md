@@ -207,9 +207,8 @@ Field Name | Index Position | No. Bytes | Data Type | Preset Value | Description
 Type | 0 | 2 | 16-bit Integer | 13 |
 Version | 2 | 2 | 16-bit Integer | 1 |
 Length | 4 | 4 | 32-bit Integer |  |
-ErrorCode | 8 | 4 | 32-bit Integer | | A predefined error code
-DescriptionLength | 12 | 4 | 32-bit Integer | | Length of the description text
-Description | 16 | ? | String | | The error description
+ErrorCode | 8 | 2 | 16-bit Integer | | A predefined error code
+Description | 10 | ? | String | | The error description
 
 #### Authenticate
 Sent from the client to the FUB, the device presents itself to the service
